@@ -5,7 +5,7 @@ Herein we will describe detailly the steps for detecting common genetics associa
 
 
 # Before starting the pipeline
-## Download RNA-seq data (alignment files) of lymphoblastoid cell lines (LCL) from 445 individuals and corresponding genotype information
+## Download RNA-seq data and corresponding genotype data
 * RNA-seq alignment files in bam format (445 samples in total) can be publicly downloaded from Array-Express (https://www.ebi.ac.uk/arrayexpress/experiments/E-GEUV-1/)
 
 * Genotype data in VCF4.1 files, can be also downloaded from Array-Express (https://www.ebi.ac.uk/arrayexpress/experiments/E-GEUV-1/)
