@@ -1,6 +1,6 @@
 # Welcome to the 3aQTL_pipe wiki!
 
-
+![Graphical Abstract](https://github.com/Xu-Dong/3aQTL_pipe/blob/main/Graphical_Abstract-1.svg)
 
 ## Before starting the pipeline
 ### Download RNA-seq data and corresponding genotype data
