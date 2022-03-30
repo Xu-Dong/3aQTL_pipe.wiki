@@ -13,8 +13,10 @@
 
 ### Prepare the environment
 * Download and install the following softwares or scripts
-- [python2](https://repo.anaconda.com/archive/)
+- [python3](https://repo.anaconda.com/archive/)
 - [R-3.6.3](https://cran.r-project.org/)
+- [r-dplyr] (https://cran.r-project.org/)
+- [bioconductor-impute](https://bioconductor.org/packages/release/bioc/html/impute.html)
 - [Dapars2](https://github.com/3UTR/DaPars2/archive/refs/heads/master.zip)
 - [bedtools](https://github.com/arq5x/bedtools2/releases)
 - [vcftools](https://github.com/vcftools/vcftools)
