@@ -15,7 +15,7 @@
 * Download and install the following softwares or scripts
 - [python3](https://repo.anaconda.com/archive/)
 - [R-3.6.3](https://cran.r-project.org/)
-- [r-dplyr] (https://cran.r-project.org/)
+- [r-dplyr](https://cran.r-project.org/)
 - [bioconductor-impute](https://bioconductor.org/packages/release/bioc/html/impute.html)
 - [Dapars2](https://github.com/3UTR/DaPars2/archive/refs/heads/master.zip)
 - [bedtools](https://github.com/arq5x/bedtools2/releases)
@@ -26,15 +26,11 @@
 - [Matrix-eQTL](https://cran.r-project.org/)
 - [SuSieR](https://cran.r-project.org/)
 
-* Build a workspace for your project (optional)
-To make it easier to reuse all the codes in this repository for your analysis, we recommend build a workspace for your execution of this pipeline following the code below.
-```
-> cd $HOME # change to home directory
-> mkdir Project_XXX # change XXX to user defined project name
-> cd Project_XXX # change path to the built root directory
-> mkdir input output src matrix-eqtl susieR_analysis
-```
-***NOTE:*** We use pseudo-path in all the codes in src/ of this repository. To reuse the codes for other data sources, users should modify the pathes to their own in each script if required. 
+* Build a workspace for your project
+After download all scripts of the pipeline from github, uncompress the zip file to the home directory of your sever and you will get a directory name of "3aQTL_pipe" which contains all source codes of this pipeline in a "src" directory.
+
+To make it easier to reuse all the codes in this repository for testing or analyzing other datasets, we recommend using the "3aQTL_pipe" directory as the workspace for your analysis. To follow this, you just need to put all your bam files into this place and a "sample_list.txt" and a "known_covariates.txt" file related to your dateset into this directory.
+
 
 
 ## Authors
