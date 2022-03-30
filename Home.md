@@ -37,7 +37,7 @@ To make it easier to reuse all the codes in this repository for testing or analy
 
 ## Authors
 
-Xudong Zou, Wenyan Chen, Gao Wang, Shumin Cheng, Wei Li, Lei Li
+Xudong Zou, Ruofan Ding, Wenyan Chen, Gao Wang, Shumin Cheng, Wei Li, Lei Li
 
 Institute of Systems and Physical Biology, Shenzhen Bay Laboratory, Shenzhen 518055, China
 
