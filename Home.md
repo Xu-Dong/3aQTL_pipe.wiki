@@ -12,7 +12,8 @@
 **NOTE:** The RNA-seq data used in current pipeline were aligned to human reference genome version 19 (hg19), users reuse this pipeline in their own dataset should download correct version of reference genome consistent with their RNA-seq data.
 
 ### Prepare the environment
-* Download and install the following softwares or scripts
+**Download and install the following softwares or scripts**
+
 - [python3](https://repo.anaconda.com/archive/)
 - [R-3.6.3](https://cran.r-project.org/)
 - [r-dplyr](https://cran.r-project.org/)
@@ -26,7 +27,8 @@
 - [Matrix-eQTL](https://cran.r-project.org/)
 - [SuSieR](https://cran.r-project.org/)
 
-* Build a workspace for your project
+**Build a workspace for your project**
+
 After download all scripts of the pipeline from github, uncompress the zip file to the home directory of your sever and you will get a directory name of "3aQTL_pipe" which contains all source codes of this pipeline in a "src" directory.
 
 To make it easier to reuse all the codes in this repository for testing or analyzing other datasets, we recommend using the "3aQTL_pipe" directory as the workspace for your analysis. To follow this, you just need to put all your bam files into this place and a "sample_list.txt" and a "known_covariates.txt" file related to your dateset into this directory.
