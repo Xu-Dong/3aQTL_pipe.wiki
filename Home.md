@@ -27,10 +27,11 @@
 
 **Quick Start**
 
-*Required data before starting this pipe*
+*Required data list before starting this pipe*
 | Data description | Example Data |
 | --- | --- |
 | RNA-seq alignment files (bam files) | The 89 bam files in GEUVADIS RNA-seq project (CEU subpopulation) |
+| Genotype data in VCF format | The VCF files in GEUVADIS RNA-seq project |
 | A text file contains all samples | sample_list.txt (in the 3aQTL_pipe repository) |
 | A reference genome annotation (BED)| hg19_refseq_whole_gene.bed |
 | ID mapping between Refseq ID and gene symbol| hg19_refseq_transcript2geneSymbol.txt |
@@ -38,8 +39,12 @@
 
 - Download 3'aQTL_pipe
 ```
-#Use git to get a clone of 3'aQTL_pipe
-git clone 
+# -- 1. Use git to get a clone of 3'aQTL_pipe
+~$ git clone https://github.com/Xu-Dong/3aQTL_pipe.git
+~$ cd 3aQTL_pipe
+
+# -- 2. Move/copy the data in above table to 3aQTL_pipe
+# -- 3. 
 ```
 After download all scripts of the pipeline from github, uncompress the zip file to the home directory of your sever and you will get a directory name of "3aQTL_pipe" which contains all source codes of this pipeline in a "src" directory.
 
