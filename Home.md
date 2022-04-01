@@ -34,7 +34,13 @@
 | A text file contains all samples | sample_list.txt (in the 3aQTL_pipe repository) |
 | A reference genome annotation (BED)| hg19_refseq_whole_gene.bed |
 | ID mapping between Refseq ID and gene symbol| hg19_refseq_transcript2geneSymbol.txt |
+| A text file contains VCF file(s) | vcfList.txt |
 
+- Download 3'aQTL_pipe
+```
+#Use git to get a clone of 3'aQTL_pipe
+git clone 
+```
 After download all scripts of the pipeline from github, uncompress the zip file to the home directory of your sever and you will get a directory name of "3aQTL_pipe" which contains all source codes of this pipeline in a "src" directory.
 
 We have put one release of scripts of Dapars2 in 3'aQTL_pipe "src" directory. For the latest version of Dapars2, please downloaded from github repository of [Dapars2](https://github.com/3UTR/DaPars2) and copy them to "src" to overwrite the existent scripts.
