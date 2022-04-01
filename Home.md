@@ -1,9 +1,7 @@
 # Welcome to the 3aQTL_pipe wiki!
 
-![Graphical Abstract](https://github.com/Xu-Dong/3aQTL_pipe/blob/main/Graphical_Abstract-1.svg)
-
 ## Before starting the pipeline
-### Download RNA-seq data and corresponding genotype data
+### Download test dataset
 * RNA-seq alignment files in bam format (445 samples in total) can be publicly downloaded from Array-Express (https://www.ebi.ac.uk/arrayexpress/experiments/E-GEUV-1/)
 
 * Genotype data in VCF4.1 files, can be also downloaded from Array-Express (https://www.ebi.ac.uk/arrayexpress/experiments/E-GEUV-1/)
@@ -13,7 +11,6 @@
 
 ### Prepare the environment
 **Download and install the following softwares or scripts**
-
 - [python3](https://repo.anaconda.com/archive/)
 - [R-3.6.3](https://cran.r-project.org/)
 - [r-dplyr](https://cran.r-project.org/)
@@ -26,8 +23,16 @@
 - [PEER](https://github.com/downloads/PMBio/peer/R_peer_source_1.3.tgz)
 - [Matrix-eQTL](https://cran.r-project.org/)
 - [SuSieR](https://cran.r-project.org/)
+- [3aQTL_pipe](https://github.com/Xu-Dong/3aQTL_pipe)
 
-**Build a workspace for your project**
+**Quick Start**
+*Required data before starting this pipe*
+| Data description | Example Data |
+| --- | --- |
+| RNA-seq alignment files (bam files) | The 89 bam files in GEUVADIS RNA-seq project (CEU subpopulation) |
+| A text file contains all samples | sample_list.txt (in the 3aQTL_pipe repository) |
+| A reference genome annotation (BED)| hg19_refseq_whole_gene.bed |
+| ID mapping between Refseq ID and gene symbol| hg19_refseq_id_to_symbol.txt |
 
 After download all scripts of the pipeline from github, uncompress the zip file to the home directory of your sever and you will get a directory name of "3aQTL_pipe" which contains all source codes of this pipeline in a "src" directory.
 
