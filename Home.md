@@ -31,6 +31,7 @@
 
 After download all scripts of the pipeline from github, uncompress the zip file to the home directory of your sever and you will get a directory name of "3aQTL_pipe" which contains all source codes of this pipeline in a "src" directory.
 
+We have put one release of scripts of Dapars2 in 3'aQTL_pipe "src" directory. For the latest version of Dapars2, please downloaded from github repository of [Dapars2](https://github.com/3UTR/DaPars2) and copy them to "src" to overwrite the existent scripts.
 To make it easier to reuse all the codes in this repository for testing or analyzing other datasets, we recommend using the "3aQTL_pipe" directory as the workspace for your analysis. To follow this, you just need to put all your bam files into this place and a "sample_list.txt" and a "known_covariates.txt" file related to your dateset into this directory.
 
 
