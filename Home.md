@@ -43,8 +43,8 @@
 ~$ git clone https://github.com/Xu-Dong/3aQTL_pipe.git
 ~$ cd 3aQTL_pipe
 
-# -- 2. Move/copy the data in above table to 3aQTL_pipe
-# -- 3. 
+# -- 2. Move/copy the data in above table to 3aQTL_pipe (We provided "sample_list.txt", "hg19_refseq_whole_gene.bed", "hg19_refseq_transcript2geneSymbol.txt" and "vcfList.txt" for GEUVADIS dataset, Users need to copy corresponding bam files and VCF files into "3aQTL_pipe" directory)
+
 ```
 After download all scripts of the pipeline from github, uncompress the zip file to the home directory of your sever and you will get a directory name of "3aQTL_pipe" which contains all source codes of this pipeline in a "src" directory.
 
