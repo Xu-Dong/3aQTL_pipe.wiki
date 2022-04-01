@@ -32,7 +32,7 @@
 | RNA-seq alignment files (bam files) | The 89 bam files in GEUVADIS RNA-seq project (CEU subpopulation) |
 | A text file contains all samples | sample_list.txt (in the 3aQTL_pipe repository) |
 | A reference genome annotation (BED)| hg19_refseq_whole_gene.bed |
-| ID mapping between Refseq ID and gene symbol| hg19_refseq_id_to_symbol.txt |
+| ID mapping between Refseq ID and gene symbol| hg19_refseq_transcript2geneSymbol.txt |
 
 After download all scripts of the pipeline from github, uncompress the zip file to the home directory of your sever and you will get a directory name of "3aQTL_pipe" which contains all source codes of this pipeline in a "src" directory.
 
