@@ -122,6 +122,9 @@ python ./src/Dapars2_Multi_Sample.py Dapars2_running_configure.txt chr1 # repeat
 # 2.3 -- alternatives: run Dapars2 analysis on all chromosomes 
 python ./src/DaPars2_Multi_Sample_Multi_Chr.py Dapars2_running_configure.txt chrList.txt # process all chromosomes in "chrList.txt"
 
+# 2.4 -- merge Dapars2 results on individual chromosomes into one
+Rscript ./src/merge_dapars2_res_by_chr.R Dapars2_out sample_list.txt chrList.txt # "Dapars2_out" is the prefix of Dapars2 output setting by "generate_configure_for_dapars2.py" in step 2.2
+
 
 
 ```
