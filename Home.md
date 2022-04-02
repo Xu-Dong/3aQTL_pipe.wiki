@@ -102,9 +102,11 @@ sample1_id  /path/to/bam/sample1_id.bam # change "/path/to/bam/" to the location
 cd 3aQTL_pipe
 
 # 2.2 -- prepare input data for Dapars2
-bash ./src/bam2wig.sh sample_list.txt 8 # the second integer (8) denotes the number of threads will be used for parallel processing
+bash ./src/bam2wig.sh sample_list.txt 8 
+# the second integer (8) denotes the number of threads will be used for parallel processing
 
 bash ./src/extract_sequencing_depth.sh sample_list.txt ./wig 8 wigFile_and_readDepth.txt
+# four parameters denote: a text file contains all samples and bam files, the location of bedgraph files, number of threads, output file
 
 python ./src/DaPars_Extract_Anno.py -b hg19_refseq_whole_gene.bed -s hg19_refseq_transcript2geneSymbol.txt -o refseq_3utr_annotation.bed
 
