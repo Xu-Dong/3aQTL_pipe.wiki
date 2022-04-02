@@ -77,7 +77,7 @@ git clone https://github.com/Xu-Dong/3aQTL_pipe.git
 | A text file contains all samples | sample_list.txt (in the 3aQTL_pipe repository) |
 | A reference genome annotation (BED)| hg19_refseq_whole_gene.bed |
 | ID mapping between Refseq ID and gene symbol| hg19_refseq_transcript2geneSymbol.txt |
-| A text file contains VCF file(s) | vcfList.txt |
+| A text file contains VCF file(s) | vcf_list.txt |
 | A tab-delimited text file contains known covariates, e.g. gender| known_covariates.txt |
 
 - Download 3'aQTL_pipe and prepare required data files
@@ -87,7 +87,7 @@ git clone https://github.com/Xu-Dong/3aQTL_pipe.git
 ~$ cd 3aQTL_pipe
 
 # -- 2. Move/copy the data in above table to 3aQTL_pipe 
-If users want to test the pipeline on GEUVADIS dataset ("CEU" sub-population), you can use the "hg19_refseq_whole_gene.bed", "hg19_refseq_transcript2geneSymbol.txt" in the github repository and prepare a "sample_list.txt" and a "vcfList.txt" for the dataset according to the example files we provided in the github repository.
+If users want to test the pipeline on GEUVADIS dataset ("CEU" sub-population), you can use the "hg19_refseq_whole_gene.bed", "hg19_refseq_transcript2geneSymbol.txt" in the github repository and prepare a "sample_list.txt" and a "vcf_list.txt" for the dataset according to the example files we provided in the github repository.
 
 Note: the bam files in "sample_list.txt" and VCF file(s) in "vcfList.txt" should including path. 
 For example:
