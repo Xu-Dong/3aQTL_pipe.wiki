@@ -65,7 +65,7 @@ R
 ```
 - [3aQTL_pipe](https://github.com/Xu-Dong/3aQTL_pipe)
 ```
-git clone 
+git clone https://github.com/Xu-Dong/3aQTL_pipe.git
 ```
 **Quick Start**
 
@@ -78,21 +78,23 @@ git clone
 | A reference genome annotation (BED)| hg19_refseq_whole_gene.bed |
 | ID mapping between Refseq ID and gene symbol| hg19_refseq_transcript2geneSymbol.txt |
 | A text file contains VCF file(s) | vcfList.txt |
+| A tab-delimited text file contains known covariates, e.g. gender| known_covariates.txt |
 
-- Download 3'aQTL_pipe
+- Download 3'aQTL_pipe and prepare required data files
 ```
 # -- 1. Use git to get a clone of 3'aQTL_pipe
 ~$ git clone https://github.com/Xu-Dong/3aQTL_pipe.git
 ~$ cd 3aQTL_pipe
 
-# -- 2. Move/copy the data in above table to 3aQTL_pipe (We provided "sample_list.txt", "hg19_refseq_whole_gene.bed", "hg19_refseq_transcript2geneSymbol.txt" and "vcfList.txt" for GEUVADIS dataset, Users need to copy corresponding bam files and VCF files into "3aQTL_pipe" directory)
+# -- 2. Move/copy the data in above table to 3aQTL_pipe 
+If users want to test the pipeline on GEUVADIS dataset ("CEU" sub-population), you can use the "hg19_refseq_whole_gene.bed", "hg19_refseq_transcript2geneSymbol.txt" in the github repository and prepare a "sample_list.txt" and a "vcfList.txt" for the dataset according to the example files we provided in the github repository.
 
+Note: the bam files in "sample_list.txt" and VCF file(s) in "vcfList.txt" should including path. 
+For example:
+sample1_id  /path/to/bam/sample1_id.bam
 ```
-After download all scripts of the pipeline from github, uncompress the zip file to the home directory of your sever and you will get a directory name of "3aQTL_pipe" which contains all source codes of this pipeline in a "src" directory.
 
-We have put one release of scripts of Dapars2 in 3'aQTL_pipe "src" directory. For the latest version of Dapars2, please downloaded from github repository of [Dapars2](https://github.com/3UTR/DaPars2) and copy them to "src" to overwrite the existent scripts.
 
-To make it easier to reuse all the codes in this repository for testing or analyzing other datasets, we recommend using the "3aQTL_pipe" directory as the workspace for your analysis. To follow this, you just need to put all your bam files into this place and a "sample_list.txt" and a "known_covariates.txt" file related to your dateset into this directory.
 
 
 
