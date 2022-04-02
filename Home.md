@@ -127,8 +127,35 @@ Rscript ./src/merge_dapars2_res_by_chr.R Dapars2_out sample_list.txt chrList.txt
 
 
 # 2.5 -- prepare genotype matrix for Matrix-eQTL
-bash ./src/prepare_genotype_matrix_for_matrixEQTL.sh vcf_list.txt 0.05 sample_list.txt hg19 # "0.05" denotes the MAF cutoff for filtering common variants
+bash ./src/prepare_genotype_matrix_for_matrixEQTL.sh vcf_list.txt 0.05 sample_list.txt hg19 
+# "0.05" denotes the MAF cutoff for filtering common variants
 
+# 2.6 -- prepare phenotype matrix for Matrix-eQTL
+Rscript ./src/3UTR_impute_peer.R known_covariates.txt 5 
+# If no known covariates provided, use "NA" for the first parameter, the second parameter denotes the top N PCA components as covariates
+
+# 2.7 -- harmonize genotype matrix, phenotype matrix, and covariates matrix
+Rscript ./src/prepare_input_files_matrixeqtl.R
+
+# 2.8 -- prepare 3'UTR location file and SNP location file for Matrix-eQTL
+python ./src/extract_3UTR_location.py --dapars_res Dapars2_res.all_chromosomes.txt --output ./Matrix_eQTL/3UTR_location.txt
+python ./src/extract_SNP_location.py --genotype_bed ./Matrix_eQTL/genotype_matrix.bed --output ./Matrix_eQTL/snp_location.txt
+
+# 2.9 -- run Matrix-eQTL to mapping associations between common genetic variants and APA 
+Rscript ./src/run_Matrix_eQTL.R 1e6 1e-2 1e-5 
+# the three parameters denote: window size; p value threshold for cis-3'aQTLs; p value threshold for trans-3'aQTLs
+
+# 3.0 -- prepare input for susieR
+bash ./src/prepare_finemapping_input.sh -e ./src -w 1000000 -q 0.05 
+# 
+
+# 3.1 -- run susieR for fine-mapping
+bash ./src/Fine_mapping_by_susieR.sh -w 1000000 -p 0.1 -L 10 -V 0.2 -t 8 
+
+# 3.2 -- merge fine mapping results of individual genes
+Rscript ./src/merge_susieR_res.R ./FineMapping aGenes.loc_1000000.txt  
+
+# two output files will be generated: “susieR_res.all_genes.txt” and “susieR_res.stat.txt”
 ```
 
 
