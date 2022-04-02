@@ -104,16 +104,16 @@ cd 3aQTL_pipe
 # 2.2 -- prepare input data for Dapars2
 bash ./src/bam2wig.sh sample_list.txt 8 # the second integer (8) denotes the number of threads will be used for parallel processing
 
-bash ./src/extract_sequencing_depth.sh sample_list.txt ./wig 8
+bash ./src/extract_sequencing_depth.sh sample_list.txt ./wig 8 wigFile_and_readDepth.txt
 
 python ./src/DaPars_Extract_Anno.py -b hg19_refseq_whole_gene.bed -s hg19_refseq_transcript2geneSymbol.txt -o refseq_3utr_annotation.bed
 
 cat refseq_3utr_annotation.bed | cut -f 1|sort|uniq |grep -v “MT” > chrList.txt 
 
-python ./src/generate_configure_for_Dapars2.py  /
---annotation_3utr refseq_3utr_annotation.bed /
---wigFile_depth wigFile_and_readDepth.txt /
---coverage_threshold 15 /
+python ./src/generate_configure_for_Dapars2.py  \
+--annotation_3utr refseq_3utr_annotation.bed \
+--wigFile_depth wigFile_and_readDepth.txt \
+--coverage_threshold 15 \
 --threads 8
 
 # 2.3 -- run Dapars2 analysis on each chromosome
