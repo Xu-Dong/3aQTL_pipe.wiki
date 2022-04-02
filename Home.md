@@ -120,6 +120,8 @@ python ./src/generate_configure_for_Dapars2.py  /
 python ./src/Dapars2_Multi_Sample.py Dapars2_running_configure.txt chr1 # repeat this command with other chromosomes or do it parallelly
 
 # 2.3 -- alternatives: run Dapars2 analysis on all chromosomes 
+python ./src/DaPars2_Multi_Sample_Multi_Chr.py Dapars2_running_configure.txt chrList.txt # process all chromosomes in "chrList.txt"
+
 
 
 ```
