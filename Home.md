@@ -126,6 +126,8 @@ python ./src/DaPars2_Multi_Sample_Multi_Chr.py Dapars2_running_configure.txt chr
 Rscript ./src/merge_dapars2_res_by_chr.R Dapars2_out sample_list.txt chrList.txt # "Dapars2_out" is the prefix of Dapars2 output setting by "generate_configure_for_dapars2.py" in step 2.2
 
 
+# 2.5 -- prepare genotype matrix for Matrix-eQTL
+bash ./src/prepare_genotype_matrix_for_matrixEQTL.sh vcf_list.txt 0.05 sample_list.txt hg19 # "0.05" denotes the MAF cutoff for filtering common variants
 
 ```
 
