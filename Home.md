@@ -67,7 +67,7 @@ R
 ```
 git clone https://github.com/Xu-Dong/3aQTL_pipe.git
 ```
-**Quick Start**
+## Quick Start
 
 *Required data list before starting this pipe*
 | Data description | Example Data |
@@ -80,7 +80,7 @@ git clone https://github.com/Xu-Dong/3aQTL_pipe.git
 | A text file contains VCF file(s) | vcf_list.txt |
 | A tab-delimited text file contains known covariates, e.g. gender| known_covariates.txt |
 
-- Download 3'aQTL_pipe and prepare required data files
+1. Download 3'aQTL_pipe and prepare required data files
 ```
 # -- 1. Use git to get a clone of 3'aQTL_pipe
 ~$ git clone https://github.com/Xu-Dong/3aQTL_pipe.git
@@ -91,10 +91,38 @@ If users want to test the pipeline on GEUVADIS dataset ("CEU" sub-population), y
 
 Note: the bam files in "sample_list.txt" and VCF file(s) in "vcfList.txt" should including path. 
 For example:
-sample1_id  /path/to/bam/sample1_id.bam
+sample1_id  /path/to/bam/sample1_id.bam # change "/path/to/bam/" to the location where you put bam files
+
+/path/to/vcf/testdat.vcf # change "/path/to/vcf/" to the location where you put vcf files
 ```
 
+2. Start the pipe
+```
+# 2.1 -- change directory to 3aQTL_pipe and check the required data files existing
+cd 3aQTL_pipe
 
+# 2.2 -- prepare input data for Dapars2
+bash ./src/bam2wig.sh sample_list.txt 8 # the second integer (8) denotes the number of threads will be used for parallel processing
+
+bash ./src/extract_sequencing_depth.sh sample_list.txt ./wig 8
+
+python ./src/DaPars_Extract_Anno.py -b hg19_refseq_whole_gene.bed -s hg19_refseq_transcript2geneSymbol.txt -o refseq_3utr_annotation.bed
+
+cat refseq_3utr_annotation.bed | cut -f 1|sort|uniq |grep -v “MT” > chrList.txt 
+
+python ./src/generate_configure_for_Dapars2.py  /
+--annotation_3utr refseq_3utr_annotation.bed /
+--wigFile_depth wigFile_and_readDepth.txt /
+--coverage_threshold 15 /
+--threads 8
+
+# 2.3 -- run Dapars2 analysis on each chromosome
+python ./src/Dapars2_Multi_Sample.py Dapars2_running_configure.txt chr1 # repeat this command with other chromosomes or do it parallelly
+
+# 2.3 -- alternatives: run Dapars2 analysis on all chromosomes 
+
+
+```
 
 
 
