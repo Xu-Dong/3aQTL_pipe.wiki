@@ -160,7 +160,45 @@ Rscript ./src/merge_susieR_res.R ./FineMapping aGenes.loc_1000000.txt
 # two output files will be generated: “susieR_res.all_genes.txt” and “susieR_res.stat.txt”
 ```
 
+## Docker image for 3aQTL_pipe
+We have built a docker image in name of "3aqtl_pipe" for the whole pipeline includes all source codes of scripts involved in this pipeline.
+The docker image "3aqtl_pipe" has been pushed into [Docker hub](https://hub.docker.com/r/lilab123/3aqtl_pipe/tags), users can pull down and run a new container from this image and use the pipeline through the created container. 
 
+**Quick guide**
+
+*We assumed users have docker installed in the server. If not, please contact the administrator of the server to install docker at first.*
+
+1. Pull down the docker image "3aqtl_pipe"
+```
+docker pull lilab123/3aqtl_pipe:miniv4 # “miniv4" denotes the tag info
+docker image ls # list all images including "lilab123/3aqtl_pipe:miniv4
+``` 
+2. Run a docker container from the pulled docker image
+Before creating a container, prepare all bam files and vcf files in a directory (e.g. "bam_vcf", could be two sub directories within "bam_vcf").
+
+```
+docker run -it --name="3aqtl_container" -v /local/path/to/bam_vcf:/home/bam_vcf 3aqtl_pipe:miniv4 /bin/bash
+# -v option creates volume for directory in local host and it will be map to the directory in container "/home/bam_vcf" (will be created if not exits)
+# the initial location of the container was set to /home and  directory
+ls # list the contents in current location,you will see a "3aQTL_pipe" directory and a "bam_vcf" directory
+```
+> "3aQTL_pipe" contains all source codes of 3'aQTL pipeline
+
+3. Create a "sample_list.txt" and "vcf_list.txt" in "3aQTL_pipe" directory
+The two files contains samples and corresponding location of bam files, and location of vcf files,
+therefore they should be created after run a container.
+
+Here is an example way to do this:
+```
+#we assume the bam files and vcf files are located in the directory "bam_vcf" in the container initial location, if not you need to change 
+# the location in commands below
+
+cd 3aQTL_pipe
+for i in `ls ../bam_vcf/*.bam`;do sample=${i##*/};sample=${sample%%.*};echo -e "$sample\t$i"};done > sample_list.txt
+ls ../bam_vcf/*.vcf* > vcf_list.txt
+```
+
+After this, users can jump to "Quick Start" to go through the whole pipeline step by step.
 
 ## Authors
 
