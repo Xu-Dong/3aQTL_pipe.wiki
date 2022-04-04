@@ -200,6 +200,22 @@ ls ../bam_vcf/*.vcf* > vcf_list.txt
 
 After this, users can jump to "Quick Start" to go through the whole pipeline step by step.
 
+## Examples of output
+
+**1. Example of APA quantification across samples**
+
+An example of format of Dapars2 output can be found in the [wiki of Dapars2](https://github.com/3UTR/DaPars2/wiki)
+
+**2. Example of 3'aQTL mapping by Matrix-eQTL**
+
+Matrix-eQTL will report the association statistics of tested SNP-Gene pair in tab-delimited text file as shown below:
+
+<img width="898" alt="image" src="https://user-images.githubusercontent.com/10413520/161544946-f920b87c-b272-4d6d-bb85-ccada8ae67d9.png">
+
+**3. Example of fine-mapping results**
+
+<img width="707" alt="image" src="https://user-images.githubusercontent.com/10413520/161545415-32d43f7f-a823-4f49-bdf5-e64b26817106.png">
+
 ## Authors
 
 Xudong Zou, Ruofan Ding, Wenyan Chen, Gao Wang, Shumin Cheng, Wei Li, Lei Li
