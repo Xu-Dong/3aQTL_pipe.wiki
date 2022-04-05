@@ -197,7 +197,7 @@ Here is an example way to do this:
 # the location in commands below
 
 cd 3aQTL_pipe
-for i in `ls ../bam_vcf/*.bam`;do sample=${i##*/};sample=${sample%%.*};echo -e "$sample\t$i"};done > sample_list.txt
+for i in `ls ../bam_vcf/*.bam`;do sample=${i##*/};sample=${sample%%.*};echo -e "$sample\t$i";done > sample_list.txt
 ls ../bam_vcf/*.vcf* > vcf_list.txt
 ```
 
